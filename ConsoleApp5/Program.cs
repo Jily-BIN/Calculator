@@ -1,47 +1,86 @@
 ﻿using System;
 
-class Program
+namespace ConsoleApp5
 {
-    static double Add(double a, double b) => a + b;
-    static double Subtract(double a, double b) => a - b;
-    static void Main()
+    internal class Program
     {
-        while (true)
+        static double Add(double a, double b) => a + b;
+
+        static double Subtract(double a, double b) => a - b;
+
+        static double Multiply(double a, double b) => a * b;
+
+        static double Divide(double a, double b)
         {
-            Console.WriteLine("=== Calculator ===");
-            Console.WriteLine("1. Сложение");
-            Console.WriteLine("2. Вычитание");
-            Console.WriteLine("3. Умножение");
-            Console.WriteLine("4. Деление");
-            Console.WriteLine("0. Выход");
-            Console.Write("Выберите действие: ");
-
-            string? input = Console.ReadLine();
-            if (!int.TryParse(input, out int choice))
+            if (b == 0)
             {
-                Console.WriteLine("Ошибка: введите число.");
-                continue;
+                Console.WriteLine("Ошибка: деление на ноль невозможно.");
+                return double.NaN;
             }
+            return a / b;
+        }
 
-            switch (choice)
+        static bool TryReadNumber(string prompt, out double value)
+        {
+            Console.Write(prompt);
+            string? input = Console.ReadLine();
+            if (!double.TryParse(input, out value))
             {
-                case 0:
+                Console.WriteLine("Ошибка: введите корректное число.");
+                return false;
+            }
+            return true;
+        }
+
+        static void Main()
+        {
+            while (true)
+            {
+                Console.WriteLine("=== Calculator ===");
+                Console.WriteLine("1. Сложение");
+                Console.WriteLine("2. Вычитание");
+                Console.WriteLine("3. Умножение");
+                Console.WriteLine("4. Деление");
+                Console.WriteLine("0. Выход");
+                Console.Write("Выберите действие: ");
+
+                string? choiceInput = Console.ReadLine();
+                if (!int.TryParse(choiceInput, out int choice))
+                {
+                    Console.WriteLine("Ошибка: введите число.");
+                    continue;
+                }
+
+                if (choice == 0)
+                {
                     return;
-                case 1:
-                    Console.Write("Введите первое число: ");
-                    double a = double.Parse(Console.ReadLine()!);
-                    Console.Write("Введите второе число: ");
-                    double b = double.Parse(Console.ReadLine()!);
-                    Console.WriteLine($"Результат: {Add(a, b)}");
-                    break;
-                case 2:
-                case 3:
-                case 4:
-                    Console.WriteLine("Функция ещё не реализована");
-                    break;
-                default:
+                }
+
+                if (choice < 1 || choice > 4)
+                {
                     Console.WriteLine("Ошибка: неверный пункт меню.");
-                    break;
+                    continue;
+                }
+
+                if (!TryReadNumber("Введите первое число: ", out double a))
+                    continue;
+
+                if (!TryReadNumber("Введите второе число: ", out double b))
+                    continue;
+
+                double result = choice switch
+                {
+                    1 => Add(a, b),
+                    2 => Subtract(a, b),
+                    3 => Multiply(a, b),
+                    4 => Divide(a, b),
+                    _ => double.NaN
+                };
+
+                if (!double.IsNaN(result))
+                {
+                    Console.WriteLine($"Результат: {result}");
+                }
             }
         }
     }
