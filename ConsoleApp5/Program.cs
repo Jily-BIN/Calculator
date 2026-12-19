@@ -2,6 +2,7 @@
 
 class Program
 {
+    static double Add(double a, double b) => a + b;
     static void Main()
     {
         while (true)
@@ -26,6 +27,12 @@ class Program
                 case 0:
                     return;
                 case 1:
+                    Console.Write("Введите первое число: ");
+                    double a = double.Parse(Console.ReadLine()!);
+                    Console.Write("Введите второе число: ");
+                    double b = double.Parse(Console.ReadLine()!);
+                    Console.WriteLine($"Результат: {Add(a, b)}");
+                    break;
                 case 2:
                 case 3:
                 case 4:
